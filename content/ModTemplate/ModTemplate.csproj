@@ -12,7 +12,7 @@
         <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
         <PathMap>$(AppOutputBase)=.\</PathMap>
         <GodotDisabledSourceGenerators>GodotPluginsInitializer</GodotDisabledSourceGenerators>
-        <!-- Diasble architecture mismatch warning; mods are ideally built for all platforms (MSIL)
+        <!-- Disable architecture mismatch warning; mods are ideally built for all platforms (MSIL)
                 while your local StS2 version will be for your specific platform. -->
         <NoWarn>$(NoWarn);MSB3270</NoWarn>
         <!-- STS002 (ModAnalyzers): fails the build while the mod has no localization files at all, as an empty mod does.
