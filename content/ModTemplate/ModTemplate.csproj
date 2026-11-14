@@ -101,7 +101,7 @@
         <ModOutputFolder Condition="'$(Configuration)' != 'Debug'">$(ModsPath)$(MSBuildProjectName)/</ModOutputFolder>
     </PropertyGroup>
 
-    <!-- Debug builds contain the editor-only code. Debug config goes to GoDot path, others go to Sts2 path -->
+    <!-- Debug builds contain the editor-only code. Debug config goes to MoDot path, others go to Sts2 path -->
     <Target Name="CopyToModotModsFolderOnBuild" AfterTargets="PostBuildEvent"
             Condition="'$(Configuration)' == 'Debug' and '$(ModotModsPath)' != ''">
         <Message Text="Copying .dll .pdb and .json to the Modot mods folder ($(ModotModFolder))." Importance="high" />
