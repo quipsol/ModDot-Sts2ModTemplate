@@ -55,8 +55,8 @@
         <Folder Include="ContentModCode\Core\Models\Relics\" />
         
         <None Condition="Exists('Directory.Build.props')" Include="Directory.Build.props"/>
-        <None Include="ContentModCode/**" />
         <None Include="ContentMod/**" />
+        <None Include="ContentModCode/**" />
         <None Include="ContentMod.json" />
         <None Include="project.godot"/>
         <None Include="override.cfg"/>

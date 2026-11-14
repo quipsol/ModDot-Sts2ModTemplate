@@ -50,10 +50,10 @@
         <Compile Condition="'$(Configuration)' != 'Debug'" Remove="editor/**"/>
         <EmbeddedResource Remove="ModTemplate/**" />
         
+        <None Condition="Exists('Directory.Build.props')" Include="Directory.Build.props"/>
         <None Include="ModTemplate/**" />
         <None Include="ModTemplateCode/**"/>
         <None Include="ModTemplate.json" />
-        <None Include="Directory.Build.props"/>
         <None Include="project.godot"/>
         <None Include="override.cfg"/>
         <None Include=".gitignore" />
