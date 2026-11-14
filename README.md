@@ -22,9 +22,9 @@ When creating a solution using these templates, make sure to enable "Put solutio
    Use `/` in paths (or `\\`); a single `\` is an escape character in this file. (When you change these paths in Project Settings, MoDot saves them to `override.cfg`, never to `project.godot`.)
 3. Put the mods the game needs when you run it from the editor into MoDot's `mods` folder:
    - `mods/_Always/` for mods every project uses, e.g. BaseLib.
-   - `mods/<ProjectName>Mods/` for mods only this project uses. Debug builds of your mod are copied to `mods/<ProjectName>Mods/<ProjectName>/` automatically.
+   - `mods/<ProjectName>Mods/` for mods only this project uses. Debug builds of your mod, and the `.pck` of a Debug publish, go to `mods/<ProjectName>Mods/<ProjectName>/` automatically.
 
-   Other folders in `mods/` are ignored when running from the editor. Release builds and Publish still go to the game's own `mods` folder.
+   Other folders in `mods/` are ignored when running from the editor. Builds and publishes of the other configurations (e.g. Release) go to the game's own `mods` folder instead.
 
 There is no `addons` folder to set up: the game's addons come from its pack (see below).
 
@@ -55,6 +55,8 @@ Publish packs the mod's `.pck` with a mod packer that ships with MoDot (`mod_pac
 - the mod folder (`<ProjectName>/`), with the imported files the game needs instead of their sources;
 - the C# scripts in `<ProjectName>Code/` with their `.uid` files;
 - project files outside the mod folder that the mod's files use (e.g. a shader in `res://shaders/`), but never the game's own files.
+
+The `.pck` goes to the same folder as the build's `.dll`: publishing the Debug configuration packs it into `mods/<ProjectName>Mods/<ProjectName>/` in MoDot's mods folder, any other configuration into the game's `mods/<ProjectName>/`. Publish Debug once so that the editor-player has the pack your manifest's `has_pck` asks for.
 
 Godot's own export isn't suited for mods: it always adds the project's settings and caches to the pack, which would replace the game's when the mod loads.
 

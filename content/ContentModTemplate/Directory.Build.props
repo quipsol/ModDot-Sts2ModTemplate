@@ -7,7 +7,7 @@
         <!-- /opt/modot/godot.linuxbsd.editor.x86_64.mono -->
         <!-- /Users/user/Applications/MoDot.app/Contents/MacOS/Godot -->
 
-        <!-- The mods folder of that MoDot installation; Debug builds are copied to <ModotModsPath><ProjectName>Mods/<ProjectName>/ -->
+        <!-- The mods folder of that MoDot installation; Debug builds and the .pck of a Debug publish go to <ModotModsPath><ProjectName>Mods/<ProjectName>/ -->
         <ModotModsPath>C:/MoDot/mods/</ModotModsPath>
         
         <!-- If sts2 is not found automatically, uncomment the following and set it manually -->

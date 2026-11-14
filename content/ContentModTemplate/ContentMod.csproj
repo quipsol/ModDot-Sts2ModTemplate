@@ -99,6 +99,10 @@
         <!-- The mod packer that Publish packs the .pck with (see mod_packers/ next to the MoDot .exe). -->
         <ModPacker Condition="'$(ModPacker)' == ''">modot.default</ModPacker>
         <ModotModFolder>$(ModotModsPath)$(MSBuildProjectName)Mods/$(MSBuildProjectName)/</ModotModFolder>
+        <!-- Where this configuration's .pck goes, the same folder as its .dll, .pdb and .json below: Debug to the Modot
+             mods folder, the other configurations to the game's mods folder. Empty for Debug without ModotModsPath. -->
+        <ModOutputFolder Condition="'$(Configuration)' == 'Debug' and '$(ModotModsPath)' != ''">$(ModotModFolder)</ModOutputFolder>
+        <ModOutputFolder Condition="'$(Configuration)' != 'Debug'">$(ModsPath)$(MSBuildProjectName)/</ModOutputFolder>
     </PropertyGroup>
 
     <!-- Debug builds contain the editor-only code. Debug config goes to GoDot path, others go to Sts2 path -->
@@ -117,15 +121,17 @@
         <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModsPath)$(MSBuildProjectName)/" />
     </Target>
 
-    <Target Name="CopyQuickPck" AfterTargets="PackPck" Condition="Exists('$(PckPackerOutputPath)') And '$(PckPackerSkipped)' != 'true'">
-        <Message Text="Copying quick .pck to mods folder." Importance="high"/>
+    <Target Name="CopyQuickPck" AfterTargets="PackPck" Condition="Exists('$(PckPackerOutputPath)') And '$(PckPackerSkipped)' != 'true' And '$(ModOutputFolder)' != ''">
+        <Message Text="Copying quick .pck to the mods folder ($(ModOutputFolder))." Importance="high"/>
         <Copy SourceFiles="$(PckPackerOutputPath)"
-              DestinationFolder="$(ModsPath)/$(MSBuildProjectName)" />
+              DestinationFolder="$(ModOutputFolder)" />
     </Target>
 
     <Target Name="NeedModotForPublish" BeforeTargets="Publish">
         <Error Text=" Modot path must be set up before publishing; Modot not found at path '$(ModotPath)'. Check Directory.Build.props file."
                Condition="'$(ModotPath)' == '' or !Exists('$(ModotPath)')"/>
+        <Error Text=" Modot mods path must be set up before publishing the Debug configuration, whose .pck goes to the Modot mods folder; ModotModsPath is empty. Check Directory.Build.props file."
+               Condition="'$(ModOutputFolder)' == ''"/>
     </Target>
     
     
@@ -137,16 +143,12 @@
             <PackModArgs>--headless</PackModArgs>
             <PackModArgs>$(PackModArgs) --audio-driver Dummy</PackModArgs>
             <PackModArgs>$(PackModArgs) --path &quot;$(MSBuildProjectDirectory)&quot;</PackModArgs>
-            <PackModArgs>$(PackModArgs) --pack-mod &quot;$(ModPacker)&quot; &quot;$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;</PackModArgs>
+            <PackModArgs>$(PackModArgs) --pack-mod &quot;$(ModPacker)&quot; &quot;$(ModOutputFolder)$(MSBuildProjectName).pck&quot;</PackModArgs>
         </PropertyGroup>
-        <Message Text="Packing $(MSBuildProjectName) with the mod packer $(ModPacker) into $(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck" Importance="high" />
+        <Message Text="Packing $(MSBuildProjectName) with the mod packer $(ModPacker) into $(ModOutputFolder)$(MSBuildProjectName).pck" Importance="high" />
         <Exec Command="&quot;$(ModotPath)&quot; $(PackModArgs)"
               EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
               IgnoreStandardErrorWarningFormat="true" />
-        <!-- Also give the editor-player the pack, so the manifest's has_pck is satisfied there. -->
-        <Copy SourceFiles="$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck"
-              DestinationFolder="$(ModotModFolder)"
-              Condition="'$(ModotModsPath)' != ''" />
     </Target>
 
 

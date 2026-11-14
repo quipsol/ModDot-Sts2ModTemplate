@@ -17,10 +17,12 @@ public partial class MainFile : Node
     {
         var assembly = Assembly.GetExecutingAssembly();
 
+//-:cnd:noEmit
 #if !TOOLS
         //If you want to use scripts defined in your mod for Godot scenes, uncomment the following line.
         //Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(assembly);
 #endif
+//+:cnd:noEmit
         
         Harmony harmony = new(ModId);
 
