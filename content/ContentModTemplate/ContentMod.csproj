@@ -89,7 +89,7 @@
                 Encoding="UTF-8" />
 
         <Message Condition="'$(OldContent)' != '$(NewContent)'"
-                 Text="Updated BaseLib dependency version in mod manifest json to version $(BaseLibVersion)"
+                 Text="Updated BaseLib dependency version in mod manifest json to version $(ActiveBaseLibVersion)"
                  Importance="high" />
     </Target>
 

@@ -2,13 +2,13 @@
     <PropertyGroup>
         <!-- Path to your MoDot executable, used to pack the mod when publishing -->
         <ModotPath>C:/MoDot/MoDot_v4.5.1-stable_mono_win64.exe</ModotPath>
-        <!-- Examples for Windows, Linux, Mac (Linux and Mac builds have to be compiled yourself) -->
-        <!-- C:/MoDot/MoDot_v4.5.1-stable_mono_win64.exe -->
-        <!-- /opt/modot/godot.linuxbsd.editor.x86_64.mono -->
-        <!-- /Users/user/Applications/MoDot.app/Contents/MacOS/Godot -->
-
         <!-- The mods folder of that MoDot installation; Debug builds and the .pck of a Debug publish go to <ModotModsPath><ProjectName>Mods/<ProjectName>/ -->
         <ModotModsPath>C:/MoDot/mods/</ModotModsPath>
+        
+        <!-- Examples paths for Windows, Linux, Mac -->
+        <!-- C:/MoDot/MoDot_v4.5.1-stable_mono_win64.exe -->
+        <!-- /opt/modot/MoDot_v4.5.1-stable_mono_linux.x86_64 -->
+        <!-- /Users/user/Applications/MoDot.app/Contents/MacOS/Godot -->
         
         <!-- If sts2 is not found automatically, uncomment the following and set it manually -->
         <!-- <Sts2Path>?/steamapps/common/Slay the Spire 2</Sts2Path> -->
