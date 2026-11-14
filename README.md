@@ -64,10 +64,7 @@ You can also pack from the editor with *Project > Pack Mod...*: choose the packe
 
 ## Pre-patches
 
-The templates enable two pre-patches that ship with MoDot (`pre_patches/` next to the MoDot `.exe`). They patch the game before it starts, only when it runs from the editor:
-
-- `modot.native.separateprojectmods`: loads mods only from `mods/_Always/` and `mods/<ProjectName>Mods/` (see step 3), instead of everything in `mods/`.
-- `modot.baselib.modeldbpreload`: makes the game run `ModelDb.Preload()` in the editor too, which BaseLib relies on.
+The templates enable four pre-patches that can be downloaded and installed next to MoDot (`pre_patches/` next to the MoDot `.exe`). They patch the game before it starts, only when it runs from the editor.
 
 You can see and change them in *Project > Project Settings > Pre-Patches*. The enabled list is saved in `project.godot`, so everyone working on the project uses the same pre-patches.
 
